@@ -14,7 +14,7 @@ import {
 
 
 // Data & Logic
-class FilmModel {
+export class FilmModel {
   readonly #baseURL: string = "https://ghibliapi.vercel.app/";
   #id: string = "";
   #film: TFilm = {};
@@ -63,7 +63,7 @@ class FilmModel {
 }
 
 // UI & DOM
-class FilmView {
+export class FilmView {
   readonly people: HTMLDivElement;
   readonly vehicles: HTMLDivElement;
   readonly locations: HTMLDivElement;
@@ -78,14 +78,14 @@ class FilmView {
    * @returns HTMLDivElement
    */
   createSkeletonClass(): HTMLDivElement {
-    let div = document.createElement("div");
+    const div = document.createElement("div");
     div.setAttribute("class", "film-extras__body");
 
     // skeleton class
     const cname = "extras-card skeleton";
 
     for (let i=0; i<4; i++) {
-      let article = document.createElement("article");
+      const article = document.createElement("article");
       article.setAttribute("class", cname);
       div.appendChild(article);
     }
@@ -374,7 +374,7 @@ class FilmView {
 }
 
 // Link
-class FilmController {
+export class FilmController {
   readonly #model: FilmModel;
   readonly #view: FilmView;
   constructor(model: FilmModel, view: FilmView) {
@@ -403,7 +403,7 @@ class FilmController {
    */
   static getFilmID(): string {
     // regex to separate the url query
-    let rex = /[?|=|&]/;
+    const rex = /[?|=|&]/;
     return window.location.search.split(rex)[2];
   }
 
@@ -447,7 +447,7 @@ class FilmController {
   private async loadFilm(): Promise<void> {
     // get the data we need
     const data = await this.fetchData("films");
-    let film: Partial<IFilm> = {};
+    const film: Partial<IFilm> = {};
 
     // no data no execution, end it
     if (data !== "error") { 
@@ -509,7 +509,7 @@ class FilmController {
 
             if (speciesData !== "error") {
               // search species for match
-              for (let specie of speciesData) {
+              for (const specie of speciesData) {
                 // we just need the name of specie
                 if (specie.url === person.species) {
                   person.species = specie.name;
@@ -551,7 +551,7 @@ class FilmController {
               vehicle.pilot = "not available";
 
               // traverse all people looking for pilot
-              for (let person of peopleData) {
+              for (const person of peopleData) {
                 if (person.url === pilot) {
                   vehicle.pilot = person.name;
                   break;
@@ -593,7 +593,7 @@ class FilmController {
                 // reset the list of residents to zero
                 if (index === 0) location.residents = [];
                 // look through the people for a match
-                for (let person of peopleData) {
+                for (const person of peopleData) {
                   if (person.url.includes(resident)) {
                     location.residents.push(person.name);
                     // no need to keep looking through people
@@ -631,4 +631,6 @@ class FilmController {
   }
 }
 
-const app = new FilmController(new FilmModel, new FilmView);
+if (document.getElementById("FilmPeople")) {
+  new FilmController(new FilmModel(), new FilmView());
+}
