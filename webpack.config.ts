@@ -49,7 +49,7 @@ export default (
       assetModuleFilename:
       "assets/media/[hash][ext][query]",
       path: path.resolve(__dirname, "dist"),
-      publicPath: "/",
+      publicPath: isProduction ? "./" : "/",
       clean: true,
     },
     optimization: {
