@@ -14,7 +14,7 @@ import {
 
 
 // Data & Logic
-class FilmModel {
+export class FilmModel {
   readonly #baseURL: string = "https://ghibliapi.vercel.app/";
   #id: string = "";
   #film: TFilm = {};
@@ -63,7 +63,7 @@ class FilmModel {
 }
 
 // UI & DOM
-class FilmView {
+export class FilmView {
   readonly people: HTMLDivElement;
   readonly vehicles: HTMLDivElement;
   readonly locations: HTMLDivElement;
@@ -374,7 +374,7 @@ class FilmView {
 }
 
 // Link
-class FilmController {
+export class FilmController {
   readonly #model: FilmModel;
   readonly #view: FilmView;
   constructor(model: FilmModel, view: FilmView) {
@@ -631,4 +631,6 @@ class FilmController {
   }
 }
 
-const app = new FilmController(new FilmModel, new FilmView);
+if (document.getElementById("FilmPeople")) {
+  new FilmController(new FilmModel(), new FilmView());
+}
