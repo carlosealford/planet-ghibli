@@ -8,13 +8,13 @@ import {
 
 
 // Webpack features to enable live code updates without full page reload.
-if (module.hot) {
+if (typeof module !== "undefined" && module.hot) {
   // register a callback to handle updates for the current module or dependencies
   module.hot.accept();
 }
 
 // Data & Logic
-class HomeModel {
+export class HomeModel {
   readonly baseURL: string = "https://ghibliapi.vercel.app/";
   #films: TFilmsList = [];
   // used to update the whole list
@@ -27,7 +27,7 @@ class HomeModel {
 }
 
 //The UI & DOM
-class HomeView {
+export class HomeView {
   readonly #filmsBody: HTMLDivElement;
   readonly #filmsList: HTMLUListElement;
   constructor() {
@@ -117,7 +117,7 @@ class HomeView {
 }
 
 // The Link
-class HomeController {
+export class HomeController {
   readonly #model: HomeModel;
   readonly #view: HomeView
   constructor(model: HomeModel, view: HomeView) {
@@ -203,4 +203,6 @@ class HomeController {
   }
 }
 
-const app = new HomeController(new HomeModel, new HomeView);
+if (document.getElementById("filmsBody")) {
+  new HomeController(new HomeModel(), new HomeView());
+}
