@@ -66,7 +66,7 @@ export class HomeView {
   renderSkeleton(): void {
     // create four list items no images required
     for (let i=0; i < 5; i++) {
-      let li = document.createElement("li");
+      const li = document.createElement("li");
       li.className = "films-list__skeleton";
       this.#filmsList.appendChild(li);
     }
@@ -166,18 +166,18 @@ export class HomeController {
    */
   private async loadFilms() {
     const allFilmsData = await this.fetchData();
-    let films: TFilmsList = [];
+    const films: TFilmsList = allFilmsData === "error"
+      ? []
+      : allFilmsData.map(film => {
+          return {
+            id: film.id,
+            title: film.title,
+            image: film.image
+          };
+        });
 
     // lets make sure we have some films
     if (allFilmsData !== "error") {
-      films = allFilmsData.map(film => {
-        return {
-          id: film.id,
-          title: film.title,
-          image: film.image
-        }
-      });
-
       // lets store the edited films list
       this.#model.films = films;
     }
